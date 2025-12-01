@@ -1,0 +1,124 @@
+import React, { useState } from 'react';
+import Layout from '../components/Layout';
+
+function Base64Tool() {
+  const [input, setInput] = useState('');
+  const [output, setOutput] = useState('');
+  const [mode, setMode] = useState('encode');
+
+  const handleConvert = () => {
+    try {
+      if (mode === 'encode') {
+        const encoded = btoa(unescape(encodeURIComponent(input)));
+        setOutput(encoded);
+      } else {
+        const decoded = decodeURIComponent(escape(atob(input)));
+        setOutput(decoded);
+      }
+    } catch (error) {
+      setOutput('转换失败：输入格式不正确');
+    }
+  };
+
+  const handleClear = () => {
+    setInput('');
+    setOutput('');
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(output);
+      alert('已复制到剪贴板');
+    } catch (error) {
+      console.error('复制失败:', error);
+    }
+  };
+
+  return (
+    <Layout title="Base64 编解码" icon="fas fa-code">
+      <div className="max-w-4xl mx-auto">
+        <div className="bg-white rounded-xl shadow-lg p-6">
+          <div className="mb-6">
+            <div className="flex space-x-4 mb-4">
+              <button
+                onClick={() => setMode('encode')}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                  mode === 'encode'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                <i className="fas fa-arrow-right mr-2"></i>
+                编码
+              </button>
+              <button
+                onClick={() => setMode('decode')}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                  mode === 'decode'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                <i className="fas fa-arrow-left mr-2"></i>
+                解码
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                {mode === 'encode' ? '原始文本' : 'Base64 文本'}
+              </label>
+              <textarea
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={mode === 'encode' ? '请输入要编码的文本...' : '请输入要解码的Base64文本...'}
+                className="w-full h-40 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                {mode === 'encode' ? 'Base64 结果' : '解码结果'}
+              </label>
+              <textarea
+                value={output}
+                readOnly
+                placeholder="转换结果将显示在这里..."
+                className="w-full h-40 p-3 border border-gray-300 rounded-lg bg-gray-50 resize-none"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-3 mt-6">
+            <button
+              onClick={handleConvert}
+              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              <i className="fas fa-exchange-alt mr-2"></i>
+              转换
+            </button>
+            <button
+              onClick={handleClear}
+              className="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
+            >
+              <i className="fas fa-eraser mr-2"></i>
+              清空
+            </button>
+            <button
+              onClick={handleCopy}
+              disabled={!output}
+              className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <i className="fas fa-copy mr-2"></i>
+              复制结果
+            </button>
+          </div>
+        </div>
+      </div>
+    </Layout>
+  );
+}
+
+export default Base64Tool;
