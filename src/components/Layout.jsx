@@ -5,7 +5,7 @@ function Layout({ children, title, icon }) {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <header className="bg-white bg-opacity-10 backdrop-blur-lg border-b border-white border-opacity-20">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
@@ -30,9 +30,15 @@ function Layout({ children, title, icon }) {
           </div>
         </div>
       </header>
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-8 flex-grow">
         {children}
       </main>
+      <footer className="bg-white bg-opacity-10 backdrop-blur-lg border-t border-white border-opacity-20 py-6 mt-auto">
+        <div className="container mx-auto px-4 text-center text-white text-opacity-80">
+          <p>© {new Date().getFullYear()} 提效工具箱 - 集合多种实用工具，提升你的工作效率</p>
+          <p className="text-sm mt-2">Powered by React & Tailwind CSS</p>
+        </div>
+      </footer>
     </div>
   );
 }

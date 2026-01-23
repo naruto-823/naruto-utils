@@ -9,10 +9,22 @@ function Base64Tool() {
   const handleConvert = () => {
     try {
       if (mode === 'encode') {
-        const encoded = btoa(unescape(encodeURIComponent(input)));
+        // Properly encode non-ASCII characters to Base64
+        const encoded = btoa(
+          encodeURIComponent(input).replace(/%([0-9A-F]{2})/g,
+            function toSolidBytes(match, p1) {
+              return String.fromCharCode('0x' + p1);
+            })
+        );
         setOutput(encoded);
       } else {
-        const decoded = decodeURIComponent(escape(atob(input)));
+        // Properly decode Base64 to non-ASCII characters
+        const decoded = decodeURIComponent(
+          atob(input)
+            .split('')
+            .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+            .join('')
+        );
         setOutput(decoded);
       }
     } catch (error) {
