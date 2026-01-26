@@ -16,7 +16,7 @@
     "lint:claude": "claude -p '你是一个代码检查工具。请查看 test-pr-branch 分支的更改，并报告任何与拼写错误相关的问题。在一行中报告文件名和行号，在第二行中描述问题。不要返回任何其他文本。'"
   },
   "engines": {
-    "node": ">=18.0.0",
+    "node": ">=18.16.0 <21.0.0",
     "npm": ">=8.0.0"
   },
   "dependencies": {
@@ -55,7 +55,11 @@
     "typescript": "^5.9.3",
     "webpack": "^5.89.0",
     "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^4.15.1"
+    "webpack-dev-server": "^5.1.0"
+  },
+  "overrides": {
+    "glob": "^10.3.0",
+    "rimraf": "^5.0.0"
   },
   "jest": {
     "testEnvironment": "jsdom",
