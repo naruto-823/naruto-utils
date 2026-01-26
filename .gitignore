@@ -25,3 +25,7 @@ build/
 # 测试相关
 coverage/
 test-output.json
+
+# 其他文件
+.DS_Store
+.idea/
