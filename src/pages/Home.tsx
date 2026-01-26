@@ -7,6 +7,8 @@ interface Tool {
   icon: string;
   description: string;
   color: string;
+  type?: 'internal' | 'external';  // 新增：区分内部/外部工具
+  url?: string;                    // 新增：外部链接URL
 }
 
 const tools: Tool[] = [
@@ -65,14 +67,27 @@ const tools: Tool[] = [
     icon: 'fas fa-key',
     description: '生成安全密码',
     color: 'text-red-600'
+  },
+  {
+    id: 'google-translate',
+    name: '谷歌翻译',
+    icon: 'fas fa-language',
+    description: '快速跳转到谷歌翻译',
+    color: 'text-cyan-600',
+    type: 'external',
+    url: 'https://translate.google.com/?sl=auto&tl=zh-CN&op=translate'
   }
 ];
 
 function Home(): React.JSX.Element {
   const navigate = useNavigate();
 
-  const handleToolClick = (toolId: string): void => {
-    navigate(`/${toolId}`);
+  const handleToolClick = (tool: Tool): void => {
+    if (tool.type === 'external' && tool.url) {
+      window.open(tool.url, '_blank', 'noopener,noreferrer');
+    } else {
+      navigate(`/${tool.id}`);
+    }
   };
 
   return (
@@ -92,7 +107,7 @@ function Home(): React.JSX.Element {
           <div
             key={tool.id}
             className="tool-card p-6 text-center"
-            onClick={() => handleToolClick(tool.id)}
+            onClick={() => handleToolClick(tool)}
           >
             <div className={`tool-icon ${tool.color}`}>
               <i className={tool.icon}></i>
