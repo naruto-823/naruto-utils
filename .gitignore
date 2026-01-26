@@ -17,3 +17,11 @@ build/
 
 # cursor 相关
 .cursorrules
+.cursor/
+
+# Claude 配置
+.claude/
+
+# 测试相关
+coverage/
+test-output.json
