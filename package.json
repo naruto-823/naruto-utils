@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "webpack serve",
     "build": "webpack --mode production",
+    "vercel-build": "npm run build",
     "version": "ts-node version-cli.ts",
     "test": "jest",
     "test:watch": "jest --watch",
