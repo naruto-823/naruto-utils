@@ -2,13 +2,15 @@ import React, { useState, useEffect } from 'react';
 import QRCode from 'qrcode';
 import Layout from '../components/Layout';
 
-function QRCodeTool() {
-  const [text, setText] = useState('');
-  const [qrCodeUrl, setQrCodeUrl] = useState('');
-  const [size, setSize] = useState(256);
-  const [errorLevel, setErrorLevel] = useState('M');
+type ErrorCorrectionLevel = 'L' | 'M' | 'Q' | 'H';
 
-  const generateQRCode = async () => {
+function QRCodeTool(): React.JSX.Element {
+  const [text, setText] = useState<string>('');
+  const [qrCodeUrl, setQrCodeUrl] = useState<string>('');
+  const [size, setSize] = useState<number>(256);
+  const [errorLevel, setErrorLevel] = useState<ErrorCorrectionLevel>('M');
+
+  const generateQRCode = async (): Promise<void> => {
     if (!text.trim()) {
       setQrCodeUrl('');
       return;
@@ -111,7 +113,7 @@ function QRCodeTool() {
                 </label>
                 <select
                   value={errorLevel}
-                  onChange={(e) => setErrorLevel(e.target.value)}
+                  onChange={(e) => setErrorLevel(e.target.value as ErrorCorrectionLevel)}
                   className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="L">低 (7%)</option>

@@ -4,14 +4,14 @@ import { BrowserRouter } from 'react-router-dom';
 import Layout from './Layout';
 
 // Mock the navigate function
-const mockNavigate = jest.fn();
+const mockNavigate = jest.fn() as jest.MockedFunction<any>;
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useNavigate: () => mockNavigate,
 }));
 
 // Helper function to render component with router
-const renderWithRouter = (component) => {
+const renderWithRouter = (component: React.ReactElement) => {
   return render(
     <BrowserRouter>
       {component}

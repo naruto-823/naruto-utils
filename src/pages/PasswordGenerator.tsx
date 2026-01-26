@@ -1,17 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import Layout from '../components/Layout';
 
-function PasswordGenerator() {
-  const [password, setPassword] = useState('');
-  const [length, setLength] = useState(12);
-  const [options, setOptions] = useState({
+interface PasswordOptions {
+  uppercase: boolean;
+  lowercase: boolean;
+  numbers: boolean;
+  symbols: boolean;
+  excludeSimilar: boolean;
+}
+
+interface PasswordStrength {
+  score: number;
+  text: string;
+  color: string;
+}
+
+function PasswordGenerator(): React.JSX.Element {
+  const [password, setPassword] = useState<string>('');
+  const [length, setLength] = useState<number>(12);
+  const [options, setOptions] = useState<PasswordOptions>({
     uppercase: true,
     lowercase: true,
     numbers: true,
     symbols: false,
     excludeSimilar: false
   });
-  const [strength, setStrength] = useState({ score: 0, text: '', color: '' });
+  const [strength, setStrength] = useState<PasswordStrength>({ score: 0, text: '', color: '' });
 
   const characters = {
     uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -56,9 +70,9 @@ function PasswordGenerator() {
     setPassword(result);
   };
 
-  const calculateStrength = (pwd) => {
+  const calculateStrength = (pwd: string): void => {
     let score = 0;
-    let feedback = [];
+    let feedback: string[] = [];
 
     // 长度检查
     if (pwd.length >= 8) score += 1;
@@ -89,7 +103,7 @@ function PasswordGenerator() {
     setStrength(strengthInfo);
   };
 
-  const handleOptionChange = (option) => {
+  const handleOptionChange = (option: keyof PasswordOptions): void => {
     setOptions(prev => ({
       ...prev,
       [option]: !prev[option]
@@ -127,7 +141,7 @@ function PasswordGenerator() {
     return passwords;
   };
 
-  const [multiplePasswords, setMultiplePasswords] = useState([]);
+  const [multiplePasswords, setMultiplePasswords] = useState<string[]>([]);
 
   const handleGenerateMultiple = () => {
     const passwords = generateMultiple();

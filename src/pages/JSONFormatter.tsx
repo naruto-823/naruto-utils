@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import Layout from '../components/Layout';
 
-function JSONFormatter() {
-  const [input, setInput] = useState('');
-  const [output, setOutput] = useState('');
-  const [mode, setMode] = useState('format');
-  const [error, setError] = useState('');
+type JSONMode = 'format' | 'minify' | 'compress' | 'validate';
+
+function JSONFormatter(): React.JSX.Element {
+  const [input, setInput] = useState<string>('');
+  const [output, setOutput] = useState<string>('');
+  const [mode, setMode] = useState<JSONMode>('format');
+  const [error, setError] = useState<string>('');
 
   const formatJSON = () => {
     try {
@@ -14,7 +16,7 @@ function JSONFormatter() {
       const formatted = JSON.stringify(parsed, null, 2);
       setOutput(formatted);
     } catch (err) {
-      setError('JSON 格式错误：' + err.message);
+      setError('JSON 格式错误：' + (err instanceof Error ? err.message : String(err)));
       setOutput('');
     }
   };
@@ -26,7 +28,7 @@ function JSONFormatter() {
       const compressed = JSON.stringify(parsed);
       setOutput(compressed);
     } catch (err) {
-      setError('JSON 格式错误：' + err.message);
+      setError('JSON 格式错误：' + (err instanceof Error ? err.message : String(err)));
       setOutput('');
     }
   };
@@ -37,7 +39,7 @@ function JSONFormatter() {
       JSON.parse(input);
       setOutput('✅ JSON 格式正确');
     } catch (err) {
-      setError('❌ JSON 格式错误：' + err.message);
+      setError('❌ JSON 格式错误：' + (err instanceof Error ? err.message : String(err)));
       setOutput('');
     }
   };

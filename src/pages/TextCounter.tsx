@@ -1,9 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import Layout from '../components/Layout';
 
-function TextCounter() {
-  const [text, setText] = useState('');
-  const [stats, setStats] = useState({
+interface TextStats {
+  characters: number;
+  charactersNoSpaces: number;
+  words: number;
+  lines: number;
+  paragraphs: number;
+  sentences: number;
+}
+
+function TextCounter(): React.JSX.Element {
+  const [text, setText] = useState<string>('');
+  const [stats, setStats] = useState<TextStats>({
     characters: 0,
     charactersNoSpaces: 0,
     words: 0,
@@ -16,7 +25,7 @@ function TextCounter() {
     calculateStats(text);
   }, [text]);
 
-  const calculateStats = (inputText) => {
+  const calculateStats = (inputText: string): void => {
     const characters = inputText.length;
     const charactersNoSpaces = inputText.replace(/\s/g, '').length;
     const words = inputText.trim() ? inputText.trim().split(/\s+/).length : 0;

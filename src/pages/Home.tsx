@@ -1,7 +1,15 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const tools = [
+interface Tool {
+  id: string;
+  name: string;
+  icon: string;
+  description: string;
+  color: string;
+}
+
+const tools: Tool[] = [
   {
     id: 'base64',
     name: 'Base64 编解码',
@@ -60,10 +68,10 @@ const tools = [
   }
 ];
 
-function Home() {
+function Home(): React.JSX.Element {
   const navigate = useNavigate();
 
-  const handleToolClick = (toolId) => {
+  const handleToolClick = (toolId: string): void => {
     navigate(`/${toolId}`);
   };
 

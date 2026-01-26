@@ -1,31 +1,19 @@
 import React, { useState } from 'react';
 import Layout from '../components/Layout';
 
-function Base64Tool() {
-  const [input, setInput] = useState('');
-  const [output, setOutput] = useState('');
-  const [mode, setMode] = useState('encode');
+type URLMode = 'encode' | 'decode';
+
+function URLTool(): React.JSX.Element {
+  const [input, setInput] = useState<string>('');
+  const [output, setOutput] = useState<string>('');
+  const [mode, setMode] = useState<URLMode>('encode');
 
   const handleConvert = () => {
     try {
       if (mode === 'encode') {
-        // Properly encode non-ASCII characters to Base64
-        const encoded = btoa(
-          encodeURIComponent(input).replace(/%([0-9A-F]{2})/g,
-            function toSolidBytes(match, p1) {
-              return String.fromCharCode('0x' + p1);
-            })
-        );
-        setOutput(encoded);
+        setOutput(encodeURIComponent(input));
       } else {
-        // Properly decode Base64 to non-ASCII characters
-        const decoded = decodeURIComponent(
-          atob(input)
-            .split('')
-            .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-            .join('')
-        );
-        setOutput(decoded);
+        setOutput(decodeURIComponent(input));
       }
     } catch (error) {
       setOutput('转换失败：输入格式不正确');
@@ -46,8 +34,21 @@ function Base64Tool() {
     }
   };
 
+  const examples = [
+    {
+      name: '中文参数',
+      original: 'https://example.com?name=张三&city=北京',
+      encoded: 'https://example.com?name=%E5%BC%A0%E4%B8%89&city=%E5%8C%97%E4%BA%AC'
+    },
+    {
+      name: '特殊字符',
+      original: 'hello world!@#$%^&*()',
+      encoded: 'hello%20world!%40%23%24%25%5E%26*()' 
+    }
+  ];
+
   return (
-    <Layout title="Base64 编解码" icon="fas fa-code">
+    <Layout title="URL 编解码" icon="fas fa-link">
       <div className="max-w-4xl mx-auto">
         <div className="bg-white rounded-xl shadow-lg p-6">
           <div className="mb-6">
@@ -80,19 +81,19 @@ function Base64Tool() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                {mode === 'encode' ? '原始文本' : 'Base64 文本'}
+                {mode === 'encode' ? '原始URL' : '编码后的URL'}
               </label>
               <textarea
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder={mode === 'encode' ? '请输入要编码的文本...' : '请输入要解码的Base64文本...'}
+                placeholder={mode === 'encode' ? '请输入要编码的URL...' : '请输入要解码的URL...'}
                 className="w-full h-40 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                {mode === 'encode' ? 'Base64 结果' : '解码结果'}
+                {mode === 'encode' ? '编码结果' : '解码结果'}
               </label>
               <textarea
                 value={output}
@@ -128,9 +129,51 @@ function Base64Tool() {
             </button>
           </div>
         </div>
+
+        <div className="bg-white rounded-xl shadow-lg p-6 mt-8">
+          <h3 className="text-lg font-semibold text-gray-800 mb-4">
+            <i className="fas fa-lightbulb mr-2"></i>
+            示例参考
+          </h3>
+          <div className="space-y-4">
+            {examples.map((example, index) => (
+              <div key={index} className="border border-gray-200 rounded-lg p-4">
+                <h4 className="font-medium text-gray-800 mb-2">{example.name}</h4>
+                <div className="space-y-2 text-sm">
+                  <div>
+                    <span className="text-gray-600">原始：</span>
+                    <code className="bg-gray-100 px-2 py-1 rounded ml-2 break-all">
+                      {example.original}
+                    </code>
+                  </div>
+                  <div>
+                    <span className="text-gray-600">编码：</span>
+                    <code className="bg-gray-100 px-2 py-1 rounded ml-2 break-all">
+                      {example.encoded}
+                    </code>
+                  </div>
+                </div>
+                <div className="flex space-x-2 mt-3">
+                  <button
+                    onClick={() => setInput(example.original)}
+                    className="px-3 py-1 text-xs bg-blue-100 text-blue-700 rounded hover:bg-blue-200 transition-colors"
+                  >
+                    使用原始
+                  </button>
+                  <button
+                    onClick={() => setInput(example.encoded)}
+                    className="px-3 py-1 text-xs bg-green-100 text-green-700 rounded hover:bg-green-200 transition-colors"
+                  >
+                    使用编码
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </Layout>
   );
 }
 
-export default Base64Tool;
+export default URLTool;

@@ -2,8 +2,9 @@
 import '@testing-library/jest-dom';
 
 // Mock console methods to avoid noise in tests
+const originalConsole = global.console;
 global.console = {
-  ...console,
+  ...originalConsole,
   // Keep important console methods while mocking others
   warn: jest.fn(),
   error: jest.fn(),

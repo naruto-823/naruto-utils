@@ -1,15 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import Layout from '../components/Layout';
 
-function ColorPicker() {
-  const [color, setColor] = useState('#3b82f6');
-  const [formats, setFormats] = useState({});
+interface RGB {
+  r: number;
+  g: number;
+  b: number;
+}
+
+interface ColorFormats {
+  hex: string;
+  rgb: string;
+  hsl: string;
+  [key: string]: string;
+}
+
+function ColorPicker(): React.JSX.Element {
+  const [color, setColor] = useState<string>('#3b82f6');
+  const [formats, setFormats] = useState<ColorFormats>({} as ColorFormats);
 
   useEffect(() => {
     updateFormats(color);
   }, [color]);
 
-  const hexToRgb = (hex) => {
+  const hexToRgb = (hex: string): RGB | null => {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
     return result ? {
       r: parseInt(result[1], 16),
@@ -18,7 +31,7 @@ function ColorPicker() {
     } : null;
   };
 
-  const rgbToHsl = (r, g, b) => {
+  const rgbToHsl = (r: number, g: number, b: number) => {
     r /= 255;
     g /= 255;
     b /= 255;
@@ -36,17 +49,17 @@ function ColorPicker() {
         case g: h = (b - r) / d + 2; break;
         case b: h = (r - g) / d + 4; break;
       }
-      h /= 6;
+      h = (h || 0) / 6;
     }
 
     return {
-      h: Math.round(h * 360),
+      h: Math.round((h || 0) * 360),
       s: Math.round(s * 100),
       l: Math.round(l * 100)
     };
   };
 
-  const updateFormats = (hexColor) => {
+  const updateFormats = (hexColor: string): void => {
     const rgb = hexToRgb(hexColor);
     if (!rgb) return;
 
@@ -61,7 +74,7 @@ function ColorPicker() {
     });
   };
 
-  const copyToClipboard = async (text) => {
+  const copyToClipboard = async (text: string): Promise<void> => {
     try {
       await navigator.clipboard.writeText(text);
       alert('已复制到剪贴板');

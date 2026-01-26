@@ -1,7 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-function Layout({ children, title, icon }) {
+interface LayoutProps {
+  children: React.ReactNode;
+  title: string;
+  icon: string;
+}
+
+function Layout({ children, title, icon }: LayoutProps): React.JSX.Element {
   const navigate = useNavigate();
 
   return (

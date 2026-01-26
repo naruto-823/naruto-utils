@@ -10,7 +10,7 @@ import TextCounter from './pages/TextCounter';
 import JSONFormatter from './pages/JSONFormatter';
 import PasswordGenerator from './pages/PasswordGenerator';
 
-function App() {
+function App(): React.JSX.Element {
   return (
     <div className="min-h-screen gradient-bg">
       <Routes>

@@ -1,35 +1,40 @@
 #!/usr/bin/env node
 
-const fs = require('fs');
-const path = require('path');
-const { execSync } = require('child_process');
+import * as fs from 'fs';
+import * as path from 'path';
+import { execSync } from 'child_process';
+
+interface PackageJson {
+  version: string;
+  [key: string]: any;
+}
 
 // Get command line arguments
-const args = process.argv.slice(2);
-const action = args[0];
-const param = args[1];
+const args: string[] = process.argv.slice(2);
+const action: string = args[0];
+const param: string = args[1];
 
 // Path to package.json
 const packagePath = path.join(process.cwd(), 'package.json');
 
 // Read package.json
-let packageJson;
+let packageJson: PackageJson;
 try {
   const packageData = fs.readFileSync(packagePath, 'utf8');
   packageJson = JSON.parse(packageData);
 } catch (error) {
-  console.error('Error reading package.json:', error.message);
+  console.error('Error reading package.json:', error instanceof Error ? error.message : String(error));
   process.exit(1);
 }
 
 // Helper function to validate semver
-function isValidSemver(version) {
+function isValidSemver(version: string): boolean {
   const semverRegex = /^(\d+)\.(\d+)\.(\d+)$/;
   return semverRegex.test(version);
 }
 
 // Helper function to increment version
-function incrementVersion(currentVersion, type) {
+function incrementVersion(currentVersion: string, type: string): string {
   const [major, minor, patch] = currentVersion.split('.').map(Number);
   const parts = currentVersion.split('.');
 
@@ -83,7 +88,7 @@ try {
         execSync('npm install --package-lock-only', { stdio: 'inherit' });
         console.log('Updated package-lock.json');
       } catch (error) {
-        console.warn('Could not update package-lock.json:', error.message);
+        console.warn('Could not update package-lock.json:', error instanceof Error ? error.message : String(error));
       }
 
       // Create git commit
@@ -92,7 +97,7 @@ try {
         execSync(`git commit -m "chore: bump version from ${oldVersion} to ${newBumpVersion}"`, { stdio: 'inherit' });
         console.log('Created git commit with version bump');
       } catch (error) {
-        console.warn('Could not create git commit:', error.message);
+        console.warn('Could not create git commit:', error instanceof Error ? error.message : String(error));
       }
 
       break;
@@ -121,7 +126,7 @@ try {
         execSync('npm install --package-lock-only', { stdio: 'inherit' });
         console.log('Updated package-lock.json');
       } catch (error) {
-        console.warn('Could not update package-lock.json:', error.message);
+        console.warn('Could not update package-lock.json:', error instanceof Error ? error.message : String(error));
       }
 
       // Create git commit
@@ -130,7 +135,7 @@ try {
         execSync(`git commit -m "chore: set version from ${oldSetVersion} to ${param}"`, { stdio: 'inherit' });
         console.log('Created git commit with version set');
       } catch (error) {
-        console.warn('Could not create git commit:', error.message);
+        console.warn('Could not create git commit:', error instanceof Error ? error.message : String(error));
       }
 
       break;
@@ -147,7 +152,7 @@ try {
         execSync(`git tag ${tagName}`, { stdio: 'inherit' });
         console.log(`Git tag ${tagName} created`);
       } catch (error) {
-        console.error('Failed to create git tag:', error.message);
+        console.error('Failed to create git tag:', error instanceof Error ? error.message : String(error));
         process.exit(1);
       }
 
@@ -179,7 +184,7 @@ try {
         execSync('npm install --package-lock-only', { stdio: 'inherit' });
         console.log('Updated package-lock.json');
       } catch (error) {
-        console.warn('Could not update package-lock.json:', error.message);
+        console.warn('Could not update package-lock.json:', error instanceof Error ? error.message : String(error));
       }
 
       // Create git commit
@@ -188,7 +193,7 @@ try {
         execSync(`git commit -m "chore: release version ${newReleaseVersion}"`, { stdio: 'inherit' });
         console.log('Created git commit with release');
       } catch (error) {
-        console.warn('Could not create git commit:', error.message);
+        console.warn('Could not create git commit:', error instanceof Error ? error.message : String(error));
       }
 
       // Create git tag
@@ -197,7 +202,7 @@ try {
         execSync(`git tag ${tagName}`, { stdio: 'inherit' });
         console.log(`Git tag ${tagName} created`);
       } catch (error) {
-        console.error('Failed to create git tag:', error.message);
+        console.error('Failed to create git tag:', error instanceof Error ? error.message : String(error));
         process.exit(1);
       }
 
@@ -218,6 +223,6 @@ Available actions:
       process.exit(1);
   }
 } catch (error) {
-  console.error('Error executing command:', error.message);
+  console.error('Error executing command:', error instanceof Error ? error.message : String(error));
   process.exit(1);
 }
