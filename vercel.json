@@ -1,12 +1,10 @@
 {
-  "version": 2,
-  "name": "naruto-utils",
-  "builds": [
+  "rewrites": [
     {
       "src": "package.json",
       "use": "@vercel/static-build",
       "config": {
-        "distDir": "dist"
+        "distDir": "public"
       }
     }
   ],
