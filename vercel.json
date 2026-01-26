@@ -1,5 +1,4 @@
 {
-  "buildCommand": "npm install --production=false && npm run build",
   "outputDirectory": "public",
   "env": {},
   "routes": [
