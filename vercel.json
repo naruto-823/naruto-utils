@@ -2,7 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "env": {
-    "NPM_CONFIG_REGISTRY": "registry=https://registry.anpm.alibaba-inc.com"
+    "NPM_CONFIG_REGISTRY": "https://registry.anpm.alibaba-inc.com"
   },
   "routes": [
     {
