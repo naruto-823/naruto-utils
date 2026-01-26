@@ -8,7 +8,7 @@ module.exports = (env, argv) => {
     mode: argv.mode || 'development',
     entry: './src/index.tsx',
     output: {
-      path: path.resolve(__dirname, 'dist'),
+      path: path.resolve(__dirname, 'public'),
       filename: isProduction ? '[name].[contenthash].js' : 'bundle.js',
       publicPath: '/',
       clean: true

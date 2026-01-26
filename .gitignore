@@ -4,6 +4,7 @@ node_modules/
 # 构建输出
 dist/
 build/
+public/
 
 # 环境变量文件
 .env
